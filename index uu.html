@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THICKISH Portfolio</title>
+  <link href="https://fonts.googleapis.com/css?family=Poppins:400,700&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+    body{
+      overflow-x:hidden;
+      color:white;
+      background:linear-gradient(-45deg,#0f172a,#1e3a8a,#2563eb,#0ea5e9);
+      background-size:400% 400%;
+      animation:bgMove 12s ease infinite;
+    }
+    @keyframes bgMove{
+      0%{background-position:0% 50%;}
+      50%{background-position:100% 50%;}
+      100%{background-position:0% 50%;}
+    }
+    nav{position:fixed;top:20px;left:50%;transform:translateX(-50%);display:flex;gap:25px;z-index:1000;}
+    nav a{text-decoration:none;color:white;font-weight:bold;padding:8px 14px;border-radius:6px;transition:0.3s;}
+    nav a:hover{background:rgba(255,255,255,0.2);}
+    header{text-align:center;padding:150px 20px;}
+    header h1{font-size:3.5rem;text-shadow:0 0 15px #38bdf8;}
+    .typing{font-size:1.5rem;margin-top:10px;}
+    .resume-btn{display:inline-block;margin-top:20px;padding:12px 25px;background:#38bdf8;color:#0f172a;font-weight:bold;text-decoration:none;border-radius:6px;}
+    .glass-section{background:rgba(255,255,255,0.1);backdrop-filter:blur(12px);margin:50px auto;width:85%;border-radius:18px;padding:50px;text-align:center;}
+    .glass-section h2{font-size:2rem;margin-bottom:15px;color:#38bdf8;}
+    .skills .skill{margin:20px 0;}
+    .skill-bar{background:rgba(255,255,255,0.2);border-radius:10px;height:16px;}
+    .skill-progress{background:#38bdf8;height:16px;width:0;transition:width 2s;}
+    .projects{display:flex;flex-wrap:wrap;gap:25px;justify-content:center;margin-top:20px;}
+    .card{width:270px;background:rgba(255,255,255,0.15);border-radius:12px;text-align:center;padding:18px;}
+    .contact-form{display:flex;flex-direction:column;width:320px;margin:auto;}
+    .contact-form input,.contact-form textarea,.contact-form button{margin:10px;padding:12px;border:none;border-radius:5px;}
+    .contact-form button{background:#38bdf8;color:white;cursor:pointer;}
+    .contact-form button:hover{background:#0ea5e9;}
+    footer{text-align:center;padding:15px;background:rgba(0,0,0,0.4);margin-top:50px;}
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="#about">About</a>
+  <a href="#skills">Skills</a>
+  <a href="#projects">Projects</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<header>
+  <h1>Hello, I'm <span style="color:#38bdf8;">THICKISH</span></h1>
+  <p class="typing">Full-Stack Developer | Java | Web | UI/UX Specialist</p>
+  <a href="resume.pdf" class="resume-btn" download>Download Resume</a>
+</header>
+
+<section id="about" class="glass-section">
+  <h2>About Me</h2>
+  <p>I am a creative developer with experience in Java, HTML, CSS, JavaScript, and Spring Boot.</p>
+</section>
+
+<section id="skills" class="glass-section">
+  <h2>Skills</h2>
+  <div class="skills">
+    <div class="skill"><div>HTML & CSS</div><div class="skill-bar"><div class="skill-progress" data-progress="95%"></div></div></div>
+    <div class="skill"><div>JavaScript</div><div class="skill-bar"><div class="skill-progress" data-progress="92%"></div></div></div>
+    <div class="skill"><div>Java</div><div class="skill-bar"><div class="skill-progress" data-progress="88%"></div></div></div>
+    <div class="skill"><div>Spring Boot</div><div class="skill-bar"><div class="skill-progress" data-progress="85%"></div></div></div>
+  </div>
+</section>
+
+<section id="projects" class="glass-section">
+  <h2>Projects</h2>
+  <div class="projects">
+    <div class="card"><h3>Portfolio</h3><p>Animated personal portfolio with contact form.</p></div>
+    <div class="card"><h3>REST API</h3><p>Spring Boot API backend development.</p></div>
+  </div>
+</section>
+
+<section id="contact" class="glass-section">
+  <h2>Contact Me</h2>
+  <form class="contact-form" id="contactForm">
+    <input type="text" id="name" placeholder="Your Name" required>
+    <input type="email" id="email" placeholder="Your Email" required>
+    <textarea id="message" placeholder="Your Message" required></textarea>
+    <button type="submit">Send</button>
+  </form>
+  <p>Email: <a href="mailto:thickish.s2024aiml@sece.ac.in">thickish.s2024aiml@sece.ac.in</a></p>
+  <p>Phone: <a href="tel:+919345228312">+91 93452 28312</a></p>
+  <p><a href="https://www.linkedin.com/in/thickish-s-cse-aiml-924ab0348">LinkedIn</a> | <a href="https://github.com/THICKISH">GitHub</a></p>
+</section>
+
+<footer>
+  <p>© 2025 THICKISH | All Rights Reserved</p>
+</footer>
+
+<script>
+document.getElementById('contactForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const name = document.getElementById('name').value;
+  const email = document.getElementById('email').value;
+  const message = document.getElementById('message').value;
+
+  const response = await fetch('/send-email', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name, email, message })
+  });
+
+  const data = await response.json();
+  if (data.success) {
+    alert('✅ Message sent successfully!');
+    document.getElementById('contactForm').reset();
+  } else {
+    alert('❌ Failed to send message.');
+  }
+});
+
+const skillBars=document.querySelectorAll('.skill-progress');
+function animateSkills(){
+  skillBars.forEach(bar=>{
+    const rect=bar.getBoundingClientRect();
+    if(rect.top<window.innerHeight-100) bar.style.width=bar.dataset.progress;
+  });
+}
+window.addEventListener('scroll',animateSkills);
+window.addEventListener('load',animateSkills);
+</script>
+
+</body>
+</html>

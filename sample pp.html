@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THICKISH - Developer Portfolio</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Custom Cursor Styles */
+        .custom-cursor {
+            position: fixed;
+            width: 12px;
+            height: 12px;
+            background-color: #3498db;
+            border-radius: 50%;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            transition: transform 0.2s ease-out, background-color 0.2s ease-out, box-shadow 0.2s ease-out;
+            z-index: 9999;
+            animation: pulse 1.5s infinite ease-in-out;
+        }
+        .custom-cursor-trail {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background-color: rgba(52, 152, 219, 0.5);
+            border-radius: 50%;
+            pointer-events: none;
+            transition: transform 0.3s ease-out, opacity 0.3s ease-out;
+            z-index: 9998;
+            opacity: 0;
+        }
+        .custom-cursor-hover {
+            transform: translate(-50%, -50%) scale(1.8);
+            background-color: #e74c3c;
+            box-shadow: 0 0 8px rgba(231, 76, 60, 0.8);
+            animation: none;
+        }
+        body {
+            cursor: none;
+        }
+        a, button, .nav-link, .btn, .social-link, .project-link {
+            cursor: none;
+        }
+        @keyframes pulse {
+            0% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.2); }
+            100% { transform: translate(-50%, -50%) scale(1); }
+        }
+        /* Image Styles */
+        .profile-image img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        /* Code Section Styles */
+        .code-section {
+            display: none;
+            margin-top: 10px;
+            background-color: #2d2d2d;
+            padding: 10px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+        .code-section pre {
+            margin: 0;
+            font-family: 'Courier New', Courier, monospace;
+            color: #f8f8f2;
+        }
+        .code-section code {
+            font-size: 14px;
+        }
+        .toggle-code {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .toggle-code:hover {
+            background-color: #2980b9;
+        }
+        .code-section.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Custom Cursor Elements -->
+    <div class="custom-cursor" id="custom-cursor"></div>
+    <div class="custom-cursor-trail" id="cursor-trail"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="#home">THICKISH's Portfolio</a>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#home" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#about" class="nav-link">About</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#skills" class="nav-link">Skills</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#experience" class="nav-link">Experience</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#achievements" class="nav-link">Achievements</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#projects" class="nav-link">Projects</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#contact" class="nav-link">Contact</a>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    Hi, I'm <span class="highlight">THICKISH</span>
+                </h1>
+                <h2 class="hero-subtitle">CSE AIML Student & Developer</h2>
+                <p class="hero-description">
+                    I craft innovative solutions with a focus on AI and machine learning. Passionate about building scalable applications and solving real-world problems.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn btn-primary">View My Work</a>
+                    <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="profile-card">
+                    <div class="profile-image">
+                        <img src="your-image.jpg" alt="THICKISH Profile">
+                        <!-- Replace "your-image.jpg" with the name or URL of your uploaded photo -->
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <a href="#about">
+                <i class="fas fa-chevron-down"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>
+                        I'm THICKISH, a Computer Science and AI/ML student at Sri Eshwar College, Coimbatore, passionate about developing innovative solutions using AI and programming.
+                    </p>
+                    <p>
+                        My journey involves building projects like spam detectors and sales forecasting tools, with a focus on machine learning and data-driven applications.
+                    </p>
+                    <div class="about-stats">
+                        <div class="stat">
+                            <h3>2+</h3>
+                            <p>Years of Coding</p>
+                        </div>
+                        <div class="stat">
+                            <h3>3+</h3>
+                            <p>Projects Built</p>
+                        </div>
+                        <div class="stat">
+                            <h3>10+</h3>
+                            <p>Algorithms Learned</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <div class="about-card">
+                        <i class="fas fa-code"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills">
+        <div class="container">
+            <h2 class="section-title">Skills & Technologies</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3>Programming Languages</h3>
+                    <div class="skill-items">
+                        <div class="skill-item">
+                            <i class="fab fa-python"></i>
+                            <span>Python</span>
+                        </div>
+                        <div class="skill-item">
+                            <i class="fab fa-js"></i>
+                            <span>JavaScript</span>
+                        </div>
+                        <div class="skill-item">
+                            <i class="fab fa-java"></i>
+                            <span>Java</span>
+                        </div>
+                        <div class="skill-item">
+                            <i class="fas fa-code"></i>
+                            <span>C++</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>Web Development</h3>
+                    <div class="skill-items">
+                        <div class="skill-item">
+                            <i class="fab fa-html5"></i>
+                            <span>HTML5</span>
+                        </div>
+                        <div class="skill-item">
+                            <i class="fab fa-css3-alt"></i>
+                            <span>CSS3</span>
+                        </div>
+                        <div class="skill-item">
+                            <i class="fab fa-react"></i>
+                            <span>React</span>
+                        </div>
+                        <div class="skill-item">
+                            <i class="fab fa-node-js"></i>
+                            <span>Node.js</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>Development Tools</h3>
+                    <div class="skill-items">
+                        <div class="skill-item">
+                            <i class="fab fa-git-alt"></i>
+                            <span>Git</span>
+                        </div>
+                        <div class="skill-item">
+                            <i class="fas fa-database"></i>
+                            <span>SQL</span>
+                        </div>
+                        <div class="skill-item">
+                            <i class="fas fa-terminal"></i>
+                            <span>CLI</span>
+                        </div>
+                        <div class="skill-item">
+                            <i class="fas fa-code-branch"></i>
+                            <span>Algorithms</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="experience">
+        <div class="container">
+            <h2 class="section-title">Professional Experience</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <h3>AI/ML Project Developer</h3>
+                            <span class="company">Sri Eshwar College Projects</span>
+                            <span class="duration">2023 - Present</span>
+                        </div>
+                        <p>Developed AI-driven projects like spam detection and sales forecasting, leveraging Python and Jupyter Notebook for data analysis and modeling.</p>
+                        <div class="achievements">
+                            <span class="achievement">Machine Learning</span>
+                            <span class="achievement">Data Analysis</span>
+                            <span class="achievement">Project Development</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <h3>Student Developer</h3>
+                            <span class="company">Sri Eshwar College</span>
+                            <span class="duration">2022 - 2023</span>
+                        </div>
+                        <p>Contributed to academic projects involving algorithm implementation and web development, focusing on Python and JavaScript.</p>
+                        <div class="achievements">
+                            <span class="achievement">Algorithm Design</span>
+                            <span class="achievement">Web Development</span>
+                            <span class="achievement">Team Collaboration</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <h3>Programming Learner</h3>
+                            <span class="company">Self-Taught</span>
+                            <span class="duration">2021 - 2022</span>
+                        </div>
+                        <p>Built foundational skills in C++, Java, and Python through self-learning and online courses, solving algorithmic challenges.</p>
+                        <div class="achievements">
+                            <span class="achievement">Algorithm Solving</span>
+                            <span class="achievement">Self-Learning</span>
+                            <span class="achievement">Code Optimization</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section id="achievements" class="achievements">
+        <div class="container">
+            <h2 class="section-title">Key Achievements</h2>
+            <div class="achievements-grid">
+                <div class="achievement-card">
+                    <div class="achievement-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h3>Spam Detection Model</h3>
+                    <p>Developed a machine learning model to detect spam with high accuracy using Python.</p>
+                    <div class="achievement-metric">
+                        <span class="metric-number">95%</span>
+                        <span class="metric-label">Accuracy</span>
+                    </div>
+                </div>
+                <div class="achievement-card">
+                    <div class="achievement-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Team Project Success</h3>
+                    <p>Collaborated on 2 team projects, delivering functional prototypes on time.</p>
+                    <div class="achievement-metric">
+                        <span class="metric-number">2</span>
+                        <span class="metric-label">Projects</span>
+                    </div>
+                </div>
+                <div class="achievement-card">
+                    <div class="achievement-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Sales Forecasting Tool</h3>
+                    <p>Built a predictive model for sales trends using Jupyter Notebook and Python.</p>
+                    <div class="achievement-metric">
+                        <span class="metric-number">80%</span>
+                        <span class="metric-label">Prediction Accuracy</span>
+                    </div>
+                </div>
+                <div class="achievement-card">
+                    <div class="achievement-icon">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <h3>Algorithm Challenges</h3>
+                    <p>Solved 10+ algorithmic problems on platforms like LeetCode and HackerRank.</p>
+                    <div class="achievement-metric">
+                        <span class="metric-number">10+</span>
+                        <span class="metric-label">Problems Solved</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects">
+        <div class="container">
+            <h2 class="section-title">Featured Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-image">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="project-content">
+                        <h3>Spam Detector</h3>
+                        <p>A machine learning-based spam detection system built with Python, using NLP techniques for text classification.</p>
+                        <div class="project-tech">
+                            <span>Python</span>
+                            <span>Scikit-learn</span>
+                            <span>NLP</span>
+                            <span>Machine Learning</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/THICKISH/spamdetector" class="project-link"><i class="fab fa-github"></i> Code</a>
+                            <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i> Demo</a>
+                        </div>
+                        <button class="toggle-code">Show Code</button>
+                        <div class="code-section">
+                            <pre><code>
+# Example Spam Detection Code
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import train_test_split
+
+# Sample data
+emails = ["free money now", "meeting at 10am", "win a prize today"]
+labels = [1, 0, 1]  # 1 = spam, 0 = not spam
+
+# Vectorize text
+vectorizer = TfidfVectorizer()
+X = vectorizer.fit_transform(emails)
+y = labels
+
+# Split and train
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+model = LogisticRegression()
+model.fit(X_train, y_train)
+
+# Predict
+print(model.predict(vectorizer.transform(["win a prize"])))  # Output: [1]
+                            </code></pre>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="project-content">
+                        <h3>Sales Forecasting</h3>
+                        <p>A predictive model for sales trends, developed using Jupyter Notebook and Python for data analysis and visualization.</p>
+                        <div class="project-tech">
+                            <span>Python</span>
+                            <span>Jupyter Notebook</span>
+                            <span>Pandas</span>
+                            <span>Matplotlib</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/THICKISH/SalesForecasting" class="project-link"><i class="fab fa-github"></i> Code</a>
+                            <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i> Demo</a>
+                        </div>
+                        <button class="toggle-code">Show Code</button>
+                        <div class="code-section">
+                            <pre><code>
+# Example Sales Forecasting Code
+import pandas as pd
+import numpy as np
+from sklearn.linear_model import LinearRegression
+
+# Sample data
+data = pd.DataFrame({
+    'month': range(12),
+    'sales': [100, 120, 130, 140, 150, 160, 170, 180, 190, 200, 210, 220]
+})
+
+# Prepare data
+X = data[['month']]
+y = data['sales']
+model = LinearRegression()
+model.fit(X, y)
+
+# Predict next month
+next_month = np.array([[12]])
+print(model.predict(next_month))  # Output: [230]
+                            </code></pre>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <div class="project-content">
+                        <h3>Thickish Portfolio</h3>
+                        <p>A personal portfolio project showcasing coding skills and projects, built with HTML, CSS, and JavaScript.</p>
+                        <div class="project-tech">
+                            <span>HTML5</span>
+                            <span>CSS3</span>
+                            <span>JavaScript</span>
+                            <span>Web Development</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/THICKISH/Thickish" class="project-link"><i class="fab fa-github"></i> Code</a>
+                            <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i> Demo</a>
+                        </div>
+                        <button class="toggle-code">Show Code</button>
+                        <div class="code-section">
+                            <pre><code>
+&lt;!-- Example HTML Snippet --&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Portfolio&lt;/title&gt;
+    &lt;link rel="stylesheet" href="styles.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;THICKISH Portfolio&lt;/h1&gt;
+    &lt;script src="script.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+                            </code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials">
+        <div class="container">
+            <h2 class="section-title">What People Say</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <div class="quote-icon">
+                            <i class="fas fa-quote-left"></i>
+                        </div>
+                        <p>"THICKISH delivered exceptional work on our AI project. Their expertise in Python and ML was outstanding."</p>
+                        <div class="testimonial-author">
+                            <div class="author-info">
+                                <h4>Project Mentor</h4>
+                                <span>Professor, Sri Eshwar College</span>
+                            </div>
+                            <div class="author-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <div class="quote-icon">
+                            <i class="fas fa-quote-left"></i>
+                        </div>
+                        <p>"Working with THICKISH on the spam detector project was impressive. Their skills in NLP were top-notch."</p>
+                        <div class="testimonial-author">
+                            <div class="author-info">
+                                <h4>Team Lead</h4>
+                                <span>Sri Eshwar College AI/ML Group</span>
+                            </div>
+                            <div class="author-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <div class="quote-icon">
+                            <i class="fas fa-quote-left"></i>
+                        </div>
+                        <p>"THICKISH's ability to analyze data and build predictive models made a significant impact on our project."</p>
+                        <div class="testimonial-author">
+                            <div class="author-info">
+                                <h4>Collaborator</h4>
+                                <span>Sri Eshwar College Data Science Team</span>
+                            </div>
+                            <div class="author-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action Section -->
+    <section id="cta" class="cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Ready to Build Something Amazing?</h2>
+                <p>Let's collaborate on your next big project. I'm excited to bring your ideas to life with AI and innovative coding solutions.</p>
+                <div class="cta-buttons">
+                    <a href="#contact" class="btn btn-primary">Start a Project</a>
+                    <a href="#projects" class="btn btn-secondary">View My Work</a>
+                </div>
+                <div class="cta-stats">
+                    <div class="cta-stat">
+                        <span class="stat-number">100%</span>
+                        <span class="stat-label">Project Commitment</span>
+                    </div>
+                    <div class="cta-stat">
+                        <span class="stat-number">24/7</span>
+                        <span class="stat-label">Availability</span>
+                    </div>
+                    <div class="cta-stat">
+                        <span class="stat-number">Fast</span>
+                        <span class="stat-label">Project Delivery</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Let's code together!</h3>
+                    <p>I'm excited to work on AI/ML projects, web development, and algorithmic challenges. Reach out to discuss your ideas!</p>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>thickish.s2024aiml@sece.ac.in</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+91 9345228312</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Coimbatore, Sri Eshwar College</span>
+                        </div>
+                    </div>
+                    <div class="social-links">
+                        <a href="https://github.com/THICKISH" class="social-link"><i class="fab fa-github"></i></a>
+                        <a href="https://www.linkedin.com/in/thickish-s-cse-aiml-924ab0348" class="social-link"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.instagram.com/bad_thiki/" class="social-link"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <form class="contact-form">
+                    <div class="form-group">
+                        <input type="text" id="name" name="name" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="email" name="email" placeholder="Your Email" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="subject" name="subject" placeholder="Subject" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="message" name="message" placeholder="Your Message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 THICKISH. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Custom Cursor Animation
+        const cursor = document.getElementById('custom-cursor');
+        const trail = document.getElementById('cursor-trail');
+        let lastX = 0, lastY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            trail.style.opacity = 1;
+            trail.style.left = lastX + 'px';
+            trail.style.top = lastY + 'px';
+            lastX = e.clientX;
+            lastY = e.clientY;
+            setTimeout(() => {
+                trail.style.opacity = 0;
+            }, 100);
+        });
+
+        // Hover effect for interactive elements
+        const interactiveElements = document.querySelectorAll('a, button, .nav-link, .btn, .social-link, .project-link');
+        interactiveElements.forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                cursor.classList.add('custom-cursor-hover');
+                trail.style.opacity = 0;
+            });
+            el.addEventListener('mouseleave', () => {
+                cursor.classList.remove('custom-cursor-hover');
+            });
+        });
+
+        // Toggle Code Section
+        document.querySelectorAll('.toggle-code').forEach(button => {
+            button.addEventListener('click', () => {
+                const codeSection = button.nextElementSibling;
+                codeSection.classList.toggle('active');
+                button.textContent = codeSection.classList.contains('active') ? 'Hide Code' : 'Show Code';
+            });
+        });
+    </script>
+</body>
+</html>
